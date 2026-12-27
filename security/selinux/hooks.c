@@ -2305,6 +2305,32 @@ static int check_nnp_nosuid(const struct linux_binprm *bprm,
 		return 0; /* No change in credentials */
 
 	/*
+	 * QQ/KernelSU: init execs /data/adb/ksud (on nosuid /data) with
+	 * exec_sid u:r:su:s0. Bounded transition cannot be used here:
+	 * setting su bounds=init makes type_attribute_bounds_av mask
+	 * su permissions and crash in security_dump_masked_av on this
+	 * 4.9 kernel. Allow exactly init -> su.
+	 */
+	{
+		char *old_ctx = NULL, *new_ctx = NULL;
+		u32 old_len = 0, new_len = 0;
+		bool ksu_init_su = false;
+
+		if (!security_sid_to_context(old_tsec->sid, &old_ctx,
+					     &old_len) &&
+		    !security_sid_to_context(new_tsec->sid, &new_ctx,
+					     &new_len) &&
+		    old_ctx && new_ctx &&
+		    !strcmp(old_ctx, "u:r:init:s0") &&
+		    !strcmp(new_ctx, "u:r:su:s0"))
+			ksu_init_su = true;
+		kfree(old_ctx);
+		kfree(new_ctx);
+		if (ksu_init_su)
+			return 0;
+	}
+
+	/*
 	 * The only transitions we permit under NNP or nosuid
 	 * are transitions to bounded SIDs, i.e. SIDs that are
 	 * guaranteed to only be allowed a subset of the permissions
