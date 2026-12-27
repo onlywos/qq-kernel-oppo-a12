@@ -98,7 +98,7 @@ struct eem_det eem_detectors[NR_EEM_DET] = {
 #if ENABLE_LOO
 		.max_freq_khz	= 1750000,
 #else
-		.max_freq_khz	= 2301000,
+		.max_freq_khz	= 2383000,
 #endif
 		.VBOOT		= VBOOT_VAL, /* 10uV */
 		.VMAX		= VMAX_VAL,
@@ -137,7 +137,7 @@ struct eem_det eem_detectors[NR_EEM_DET] = {
 #if ENABLE_LOO
 		.max_freq_khz	= 1050000,
 #else
-		.max_freq_khz	= 1800000,
+		.max_freq_khz	= 1901000,
 #endif
 		.VBOOT		= VBOOT_VAL, /* 10uV */
 		.VMAX		= VMAX_VAL,
@@ -173,7 +173,7 @@ struct eem_det eem_detectors[NR_EEM_DET] = {
 #endif
 		.ctrl_id	= EEM_CTRL_CCI,
 		.features	= 0,
-		.max_freq_khz	= 1051000,
+		.max_freq_khz	= 1101000,
 		.VBOOT		= VBOOT_VAL, /* 10uV */
 		.VMAX		= VMAX_VAL,
 		.VMIN		= VMIN_VAL,
@@ -205,7 +205,7 @@ struct eem_det eem_detectors[NR_EEM_DET] = {
 #endif
 		.ctrl_id	= EEM_CTRL_L_HI,
 		.features	= FEA_INIT02 | FEA_MON,
-		.max_freq_khz	= 2301000,
+		.max_freq_khz	= 2383000,
 		.VBOOT		= VBOOT_VAL, /* 10uV */
 		.VMAX		= VMAX_VAL,
 		.VMIN		= VMIN_VAL,
@@ -236,7 +236,7 @@ struct eem_det eem_detectors[NR_EEM_DET] = {
 #endif
 		.ctrl_id	= EEM_CTRL_2L_HI,
 		.features	= FEA_INIT02 | FEA_MON,
-		.max_freq_khz	= 1800000,
+		.max_freq_khz	= 1901000,
 		.VBOOT		= VBOOT_VAL, /* 10uV */
 		.VMAX		= VMAX_VAL,
 		.VMIN		= VMIN_VAL,

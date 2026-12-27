@@ -738,10 +738,10 @@
 	qcom,input_current_charger_ma = <2000>;
 	qcom,input_current_usb_ma = <500>;
 	qcom,input_current_cdp_ma = <1500>;
-	qcom,input_current_led_ma = <1200>;
-	qcom,input_current_led_ma_high = <1200>;     //led on limit 1.2A
-	qcom,input_current_led_ma_warm = <1200>;     //led on limit 1.2A
-	qcom,input_current_led_ma_normal = <1200>;   //led on limit 1.2A
+	qcom,input_current_led_ma = <1800>;
+	qcom,input_current_led_ma_high = <1800>;     //led on limit 1.2A
+	qcom,input_current_led_ma_warm = <1800>;     //led on limit 1.2A
+	qcom,input_current_led_ma_normal = <1800>;   //led on limit 1.2A
 
 	qcom,input_current_camera_ma = <1200>;
 	qcom,input_current_calling_ma = <900>;
