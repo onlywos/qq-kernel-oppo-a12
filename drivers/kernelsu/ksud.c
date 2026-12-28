@@ -40,6 +40,7 @@ static const char KERNEL_SU_RC[] =
 	"on nonencrypted\n"
 	"    exec u:r:su:s0 root -- " KSUD_PATH " post-fs-data\n"
 	"    exec u:r:su:s0 root -- " KSUD_PATH " services\n"
+	"    exec u:r:su:s0 root -- /system/bin/setprop vendor.connsys.driver.ready yes\n"
 	"\n"
 
 	"on property:vold.decrypt=trigger_restart_framework\n"
