@@ -12,8 +12,8 @@ Key fixes on top of the base:
 ## Branches
 
 - `full-source` — cam56 full source snapshot. No KernelSU, no tuning.
-- `ksu` — `full-source` + KernelSU. No tuning.
-- `ksu-tuning` — `ksu` + tuning TUNE1–TUNE14. Current stable.
+- `ksu` — `full-source` + KernelSU + connsys ready fix (Wi-Fi starts by itself). No tuning.
+- `ksu-tuning` — `ksu` + tuning TUNE1–TUNE15. Current stable.
 
 BakaSU / KernelSU-Next experiments are not in any of these branches.
 
@@ -21,3 +21,10 @@ BakaSU / KernelSU-Next experiments are not in any of these branches.
 
 Full kernel source exactly as built for cam56 (the last camera fix; the cam57 Wi-Fi experiment was reverted before this snapshot).
 No root solution is built into this branch. KernelSU and all tuning live on the branches above.
+
+Known limitation: Wi-Fi, hotspot and Bluetooth do not start by themselves on this branch.
+The connectivity driver is built in, but nothing raises `vendor.connsys.driver.ready=yes`,
+so the vendor connectivity service waits forever. Camera and fingerprint are unaffected.
+Fixes: install the QQ Connsys Ready module (separate repo `onlywos/qq-connsys-ready`) through
+a root solution, or use the `ksu` branch, where the ready flag is planted in the kernel
+(TUNE15) and Wi-Fi starts on its own.
