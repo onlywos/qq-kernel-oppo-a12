@@ -1,6 +1,6 @@
 #!/system/bin/sh
 # QQ Tuning v1.1 - Oppo A12 3GB multitasking + scroll
-echo lz4 > /sys/block/zram0/comp_algorithm
+echo zstd > /sys/block/zram0/comp_algorithm
 echo 1610612736 > /sys/block/zram0/disksize
 /system/bin/mkswap /dev/block/zram0
 /system/bin/swapon /dev/block/zram0
@@ -20,3 +20,5 @@ echo 5 > /dev/stune/foreground/schedtune.boost
 echo 1800 > /proc/charging_limit_current
 # KSM: gabung halaman memori duplikat
 echo 1 > /sys/kernel/mm/ksm/run
+# fq_codel: antrean jaringan anti-lag
+echo fq_codel > /proc/sys/net/core/default_qdisc
