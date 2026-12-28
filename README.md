@@ -11,7 +11,7 @@ Key fixes on top of the base:
 
 ## Branches
 
-- `full-source` — cam56 full source snapshot. No KernelSU, no tuning (APatch era).
+- `full-source` — cam56 full source snapshot. No KernelSU, no tuning.
 - `ksu` — `full-source` + KernelSU. No tuning.
 - `ksu-tuning` — `ksu` + tuning TUNE1–TUNE14. Current stable.
 
