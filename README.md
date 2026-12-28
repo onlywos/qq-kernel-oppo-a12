@@ -11,7 +11,7 @@ Key fixes on top of the base:
 
 ## Branches
 
-- `full-source` — cam56 full source snapshot. No KernelSU, no tuning (APatch era).
+- `full-source` — cam56 full source snapshot. No KernelSU, no tuning.
 - `ksu` — `full-source` + KernelSU. No tuning.
 - `ksu-tuning` — `ksu` + tuning TUNE1–TUNE14. Current stable.
 
@@ -20,4 +20,4 @@ BakaSU / KernelSU-Next experiments are not in any of these branches.
 ## This branch: full-source
 
 Full kernel source exactly as built for cam56 (the last camera fix; the cam57 Wi-Fi experiment was reverted before this snapshot).
-Root at this point was APatch. KernelSU and all tuning live on the branches above.
+No root solution is built into this branch. KernelSU and all tuning live on the branches above.
