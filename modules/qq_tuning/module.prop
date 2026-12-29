@@ -1,6 +1,0 @@
-id=qq_tuning
-name=QQ Tuning
-version=v1.8
-versionCode=9
-author=QQ
-description=zram 1.5GB lz4, swappiness 100, LMK multitasking
