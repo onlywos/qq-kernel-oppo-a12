@@ -13,13 +13,13 @@ Key fixes on top of the base:
 
 - `full-source` — cam56 full source snapshot. No KernelSU, no tuning.
 - `ksu` — `full-source` + KernelSU. No tuning.
-- `ksu-tuning` — `ksu` + tuning TUNE1–TUNE14. Current stable.
+- `ksu-tuning` — `ksu` + tuning TUNE1–TUNE15. Current stable.
 
 BakaSU / KernelSU-Next experiments are not in any of these branches.
 
 ## This branch: ksu-tuning
 
-`ksu` + tuning TUNE1–TUNE14, applied and phone-tested one at a time. Current stable build: TUNE14.
+`ksu` + tuning TUNE1–TUNE15, applied and phone-tested one at a time. Current stable build: TUNE14.
 
 - CPU: big cluster 2.383 GHz, small cluster 1.901 GHz, CCI 1.101 GHz
 - GPU: 730/580/400 MHz
@@ -28,8 +28,8 @@ BakaSU / KernelSU-Next experiments are not in any of these branches.
 - Double-tap-to-wake: touchpanel driver sends `KEY_POWER` on double tap (GSI ignores the stock `KEY_F4`); switch at `/proc/touchpanel/double_tap_enable`
 - Input boost (`CONFIG_MTK_PERFMGR_TOUCH_BOOST`), CIFS/NFS filesystems
 
-Modules in `modules/`:
-- `qq_tuning` v1.8 — zram 1.5 GB zstd, swappiness/LMK, CPU freq floors, BFQ + read-ahead, schedtune boost, charging current limit, KSM on, fq_codel default qdisc
-- `qq_dt2w` v1.0 — enables double-tap-to-wake at boot
+Companion modules:
+- QQ Tuning (v1.9) lives in its own repo `onlywos/qq-tuning` — zram 1.5 GB zstd, swappiness/LMK, CPU freq floors, BFQ + read-ahead, dirty writeback 5/10, schedtune boost, charging current limit, KSM on, fq_codel default qdisc
+- `modules/qq_dt2w` v1.0 — enables double-tap-to-wake at boot
 
 Note: TUNE7 (kernel debug off) bootlooped and was reverted; it is not part of this branch.
