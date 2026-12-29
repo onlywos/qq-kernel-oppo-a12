@@ -19,7 +19,7 @@ BakaSU / KernelSU-Next experiments are not in any of these branches.
 
 ## This branch: ksu-tuning
 
-`ksu` + tuning TUNE1–TUNE15, applied and phone-tested one at a time. Current stable build: TUNE14.
+`ksu` + tuning TUNE1–TUNE15, applied and phone-tested one at a time. Current stable build: TUNE15 (connsys ready flag planted in KernelSU, Wi-Fi auto-starts without a module).
 
 - CPU: big cluster 2.383 GHz, small cluster 1.901 GHz, CCI 1.101 GHz
 - GPU: 730/580/400 MHz
