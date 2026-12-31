@@ -18,7 +18,9 @@ Working (phone-confirmed, cam56): front/rear camera + video, Wi-Fi/hotspot/Bluet
 
 Same tuning base as `ksu-tuning` (CPU big 2.383 GHz / small 1.901 GHz, GPU 730/580/400 MHz, TCP BBR + fq_codel, KSM, BFQ, DT2W), root via BakaSU with manual hooks. `CONFIG_KALLSYMS_ALL=y`.
 
-Phone-confirmed 2026-12-31 (BakaSU3, md5 `8829c5bc8e2465aa804a79ca990d90a1`): boots, modules work, Wi-Fi auto-starts, normal reboot works.
+Phone-confirmed 2026-12-31 (BakaSU7, md5 `079d37962c1dffc48a228a000b0a0a01`): boots, modules work, Wi-Fi auto-starts, normal reboot works.
+
+Also built in: NoMount v2.4.1 (`CONFIG_NOMOUNT=y`, metamodule ZIP installed separately; system-file injection proven with no mount trace) and SUSFS v1.5.5 (kernel-4.9 branch; sus_path, sus_kstat, spoof uname/cmdline, hide symbols; sus_mount and open_redirect off because NoMount owns mounting/redirect). Manual hook and SUSFS run together; the driver dispatch is adapted to the v1.5.5 API.
 
 Notes:
 - BakaSU `ksud` does not mount `modules.img`; modules live as plain directories in `/data/adb/modules`. Migrating from KernelSU biasa means extracting modules out of the image first.

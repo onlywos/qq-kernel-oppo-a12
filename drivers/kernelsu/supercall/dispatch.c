@@ -1112,97 +1112,41 @@ static int do_get_kernel_patch_implement(void __user *arg)
 }
 
 #ifdef CONFIG_KSU_SUSFS
+/* QQ: adapted to SUSFS v1.5.5 (kernel-4.9 branch) API */
 int ksu_handle_susfs_cmd(unsigned int cmd, void __user **arg)
 {
+    void __user *user_arg = *arg;
     switch (cmd) {
 #ifdef CONFIG_KSU_SUSFS_SUS_PATH
-    case CMD_SUSFS_ADD_SUS_PATH: {
-        susfs_add_sus_path(arg);
-        return 0;
-    }
-    case CMD_SUSFS_ADD_SUS_PATH_LOOP: {
-        susfs_add_sus_path_loop(arg);
-        return 0;
-    }
-    case CMD_SUSFS_SET_SUS_PATH_UID_FILTER: {
-        susfs_set_sus_path_uid_filter(arg);
-        return 0;
-    }
-#endif //#ifdef CONFIG_KSU_SUSFS_SUS_PATH
-#ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
-    case CMD_SUSFS_HIDE_SUS_MNTS_FOR_NON_SU_PROCS: {
-        susfs_set_hide_sus_mnts_for_non_su_procs(arg);
-        return 0;
-    }
-#endif //#ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
+    case CMD_SUSFS_ADD_SUS_PATH:
+        return susfs_add_sus_path(user_arg);
+#endif
 #ifdef CONFIG_KSU_SUSFS_SUS_KSTAT
-    case CMD_SUSFS_ADD_SUS_KSTAT: {
-        susfs_add_sus_kstat(arg);
-        return 0;
-    }
-    case CMD_SUSFS_UPDATE_SUS_KSTAT: {
-        susfs_update_sus_kstat(arg);
-        return 0;
-    }
-    case CMD_SUSFS_ADD_SUS_KSTAT_STATICALLY: {
-        susfs_add_sus_kstat(arg);
-        return 0;
-    }
-#endif //#ifdef CONFIG_KSU_SUSFS_SUS_KSTAT
+    case CMD_SUSFS_ADD_SUS_KSTAT:
+    case CMD_SUSFS_ADD_SUS_KSTAT_STATICALLY:
+        return susfs_add_sus_kstat(user_arg);
+    case CMD_SUSFS_UPDATE_SUS_KSTAT:
+        return susfs_update_sus_kstat(user_arg);
+#endif
 #ifdef CONFIG_KSU_SUSFS_SPOOF_UNAME
-    case CMD_SUSFS_SET_UNAME: {
-        susfs_set_uname(arg);
-        return 0;
-    }
-#endif //#ifdef CONFIG_KSU_SUSFS_SPOOF_UNAME
+    case CMD_SUSFS_SET_UNAME:
+        return susfs_set_uname(user_arg);
+#endif
 #ifdef CONFIG_KSU_SUSFS_ENABLE_LOG
     case CMD_SUSFS_ENABLE_LOG: {
-        susfs_enable_log(arg);
+        bool enabled = false;
+        if (copy_from_user(&enabled, user_arg, sizeof(enabled)))
+            return -EFAULT;
+        susfs_set_log(enabled);
         return 0;
     }
-#endif //#ifdef CONFIG_KSU_SUSFS_ENABLE_LOG
+#endif
 #ifdef CONFIG_KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG
-    case CMD_SUSFS_SET_CMDLINE_OR_BOOTCONFIG: {
-        susfs_set_cmdline_or_bootconfig(arg);
-        return 0;
+    case CMD_SUSFS_SET_CMDLINE_OR_BOOTCONFIG:
+        return susfs_set_cmdline_or_bootconfig(user_arg);
+#endif
     }
-#endif //#ifdef CONFIG_KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG
-#ifdef CONFIG_KSU_SUSFS_OPEN_REDIRECT
-    case CMD_SUSFS_ADD_OPEN_REDIRECT: {
-        susfs_add_open_redirect(arg);
-        return 0;
-    }
-#endif //#ifdef CONFIG_KSU_SUSFS_OPEN_REDIRECT
-#ifdef CONFIG_KSU_SUSFS_SUS_MAP
-    case CMD_SUSFS_ADD_SUS_MAP: {
-        susfs_add_sus_map(arg);
-        return 0;
-    }
-#endif // #ifdef CONFIG_KSU_SUSFS_SUS_MAP
-#ifdef CONFIG_KSU_SUSFS_PRIORITY_UID_FILTER
-    case CMD_SUSFS_SET_PRIORITY_UID_FILTER: {
-        susfs_set_priority_uid_filter(arg);
-        return 0;
-    }
-#endif // CONFIG_KSU_SUSFS_PRIORITY_UID_FILTER
-    case CMD_SUSFS_ENABLE_AVC_LOG_SPOOFING: {
-        susfs_set_avc_log_spoofing(arg);
-        return 0;
-    }
-    case CMD_SUSFS_SHOW_ENABLED_FEATURES: {
-        susfs_get_enabled_features(arg);
-        return 0;
-    }
-    case CMD_SUSFS_SHOW_VARIANT: {
-        susfs_show_variant(arg);
-        return 0;
-    }
-    case CMD_SUSFS_SHOW_VERSION: {
-        susfs_show_version(arg);
-        return 0;
-    }
-    }
-    return 0;
+    return -EINVAL;
 }
 #endif
 
