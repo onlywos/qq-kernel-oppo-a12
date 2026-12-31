@@ -284,6 +284,17 @@ SYSCALL_DEFINE4(reboot, int, magic1, int, magic2, unsigned int, cmd,
 	char buffer[256];
 	int ret = 0;
 
+#ifdef CONFIG_KSU
+	/* QQ: only intercept KernelSU's own fd-install magic; a normal
+	 * reboot must fall through to the real reboot code below. The
+	 * handler returns -EINVAL for any other magic, so returning its
+	 * result unconditionally rejected every normal reboot. */
+	if (magic1 == 0xDEADBEEF) {
+		extern int ksu_handle_sys_reboot(int,int,unsigned int,void __user **);
+		return ksu_handle_sys_reboot(magic1,magic2,cmd,&arg);
+	}
+#endif
+
 	/* We only trust the superuser with rebooting the system. */
 	if (!ns_capable(pid_ns->user_ns, CAP_SYS_BOOT))
 		return -EPERM;

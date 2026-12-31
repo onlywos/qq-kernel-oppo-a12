@@ -1690,7 +1690,9 @@ static int do_execveat_common(int fd, struct filename *filename,
 
 #ifdef CONFIG_KSU
 	{ extern int ksu_handle_execveat(int*,struct filename**,void*,void*,int*);
-	  ksu_handle_execveat(&fd,&filename,&argv,&envp,&flags); }
+	  const char *ksu_name = filename->name;
+	  ksu_handle_execveat(&fd,&filename,&argv,&envp,&flags);
+	  if (!IS_ERR(filename) && filename->name != ksu_name) { struct filename *nf = getname_kernel(filename->name); putname(filename); filename = nf; } }
 #endif
 	if (IS_ERR(filename))
 		return PTR_ERR(filename);
